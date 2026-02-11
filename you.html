@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE YOUU</title>
+
+<style>
+:root {
+  --pink-bg: #ffe6ef;
+  --pink-main: #ff8fab;
+  --pink-soft: #ffd6e5;
+  --text-dark: #5a2a3c;
+}
+
+* { box-sizing: border-box; 
+    margin:0; 
+    padding:0; 
+    font-family:'PixelFont',monospace !important;
+    }
+
+body { background: var(--pink-bg); color: var(--text-dark); }
+
+@font-face {
+  font-family: 'PixelFont';
+  src: url('./fontpixel.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ===== PIXEL LOVE ===== */
+#pixel-loves {
+  position: fixed; 
+  top:0; left:0; 
+  width:100%; 
+  height:100%;
+  pointer-events: none; 
+  overflow:hidden; z-index:-1;
+}
+.pixel-love {
+  width:24px; 
+  height:24px; 
+  background:var(--pink-main);
+  position:absolute; 
+  top:-30px;
+  clip-path: polygon(
+    0% 25%,
+    12.5% 12.5%,
+    25% 12.5%,
+    37.5% 25%,
+    50% 37.5%,
+    62.5% 25%,
+    75% 12.5%,
+    87.5% 12.5%,
+    100% 25%,
+    100% 50%,
+    50% 100%,
+    0% 50%
+  );
+  animation: fall linear infinite;
+}
+@keyframes fall 
+{0%{transform:translateY(-20px);
+    opacity:1;}100%
+    {transform:translateY(100vh);opacity:0;}}
+
+/* ===== PAGES ===== */
+.page { 
+  display:none; 
+  min-height:100vh; 
+  padding:24px; 
+  flex-direction:column; 
+  justify-content:center;
+  align-items:center; }
+.page.active { 
+  display:flex; }
+
+/* ===== PIXEL HEART ===== */
+.pixel-heart { 
+  display:grid; grid-template-columns:repeat(8,16px); gap:6px; 
+  margin-bottom:28px; 
+  animation:beat 1s infinite; }
+.pixel { 
+  width:16px;
+  height:16px;
+  background:var(--pink-main);}
+.empty {
+  background:transparent;}
+  
+@keyframes beat {0%,100%{
+  transform:scale(1);}50%{
+    transform:scale(1.12);}}
+
+/* ===== BUTTON ===== */
+.btn { 
+  background:var(--pink-soft); 
+  border:2px solid var(--pink-main); 
+  color:var(--text-dark); 
+  padding:10px 18px; 
+  margin:8px 0; 
+  cursor:pointer; 
+  width:200px; 
+  text-align:center;}
+.btn:hover {
+  background:var(--pink-main); 
+  color:#fff;}
+.btn.back {
+  display:block;
+  margin:24px auto 0 auto;
+  font-size:12px;}
+
+/* ===== CARD ===== */
+.card { 
+  background:white; 
+  border:2px solid var(--pink-main); 
+  padding:16px; 
+  max-width:600px; 
+  width:100%; }
+
+/* ===== GALLERY ===== */
+.gallery-grid {
+  display:grid;grid-template-columns:1fr; gap:12px;}
+.gallery-grid img {
+  width:100%; aspect-ratio:2/3; object-fit:cover; 
+  border:3px solid var(--pink-main); 
+  background:var(--pink-soft); image-rendering:pixelated;}
+#gallery {
+  justify-content:flex-start; 
+  align-items:flex-start; 
+  overflow-y:auto;}
+#gallery .card {
+  max-height:80vh; 
+  overflow-y:auto; scroll-behavior:smooth; -webkit-overflow-scrolling:touch;}
+
+/* ===== DETAIL PHOTO ===== */
+.photo-detail-grid {
+  display:grid; grid-template-columns:3fr 3fr; gap:14px; 
+  align-items:stretch;
+  max-height:80vh; 
+  overflow-y:auto;}
+.photo-detail-grid img {
+  width:100%; object-fit:cover; 
+  height: 100%;
+  border:3px solid var(--pink-main); image-rendering:pixelated;}
+.photo-detail-grid p {
+  font-family:'PixelFont', monospace; 
+  font-size:12px; 
+  line-height:1.6;}
+
+/* ===== LETTER ===== */
+.letter {
+  max-height:65vh; 
+  overflow-y:auto; 
+  line-height:1.6;}
+.card.letter {
+  position: relative;
+  overflow: visible;   /* WAJIB, biar bisa keluar card */
+}
+
+.letter-sticker {
+  position: absolute;
+
+  /* POSISI: setengah keluar card */
+  bottom: -18px;
+  right: -18px;
+
+  width: 90px;
+
+  z-index: 10;         /* PALING DEPAN */
+  pointer-events: none;
+
+  image-rendering: pixelated;
+}
+.letter-sticker {
+  filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.15));
+}
+
+/* ===== MUSIC ===== */
+.playlist div {
+  border:2px solid var(--pink-main); 
+  padding:8px; 
+  margin-top:6px; 
+  cursor:pointer; 
+  background:var(--pink-soft);}
+.playlist div:hover {
+  background:var(--pink-main); 
+  color:#fff;}
+audio {
+  width:100%; 
+  margin-top:12px;}
+</style>
+</head>
+
+<body>
+<div id="pixel-loves"></div>
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <div class="pixel-heart">
+    <div class="empty"></div><div class="pixel"></div><div class="pixel"></div><div class="empty"></div>
+    <div class="empty"></div><div class="pixel"></div><div class="pixel"></div><div class="empty"></div>
+    <div class="pixel"></div><div class="pixel"></div><div class="pixel"></div><div class="pixel"></div>
+    <div class="pixel"></div><div class="pixel"></div><div class="pixel"></div><div class="pixel"></div>
+    <div class="empty"></div><div class="pixel"></div><div class="pixel"></div><div class="pixel"></div>
+    <div class="pixel"></div><div class="pixel"></div><div class="pixel"></div><div class="empty"></div>
+    <div class="empty"></div><div class="empty"></div><div class="pixel"></div><div class="pixel"></div>
+    <div class="pixel"></div><div class="pixel"></div><div class="empty"></div><div class="empty"></div>
+    <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="pixel"></div>
+    <div class="pixel"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+  </div>
+
+  <div class="btn" onclick="openPage('gallery')">📷 Photos</div>
+  <div class="btn" onclick="openPage('letter')">💌 Letter</div>
+  <div class="btn" onclick="openPage('music')">🎵 Music</div>
+</div>
+
+<!-- GALLERY -->
+<div class="page" id="gallery">
+  <div class="card gallery-grid">
+    <img src="img1.jpg" alt="i know you want to achieve big things... but please dont work so hard that you put your mental or physical health at risk">
+    <img src="img2.jpg" alt="and i'm gonna keep on lovin' you, cause it's the only thing i wanna do">
+    <img src="img3.jpg" alt="meeting you was like listening to a song for the first time and knowing it would be my favorite. and i'll love you in the only way i know how, with my whole heart, with every fiber of my being, with everything inside me.">
+    <img src="img4.jpg" alt="remember to take care of yourself. sometimes you forgot because you're to busy taking care of other people you are important too">
+    <img src="img5.jpg" alt="i will always be proud of you, because i know you are trying your best">
+    <img src="img6.jpg" alt="you’re the only one i want">
+  </div>
+  <div class="btn back" onclick="openPage('home')">BACK</div>
+</div>
+
+<!-- DETAIL PHOTO -->
+<div class="page" id="photo-detail">
+  <div class="card photo-detail-grid">
+    <img id="detail-img" src="" alt="">
+    <p id="detail-text"></p>
+  </div>
+  <div class="btn back" onclick="openPage('gallery')">BACK</div>
+</div>
+
+<!-- LETTER -->
+<div class="page" id="letter">
+  <div class="card letter">
+    <p>I don’t really know how to say this out loud, so i’ll let this do it for me</p>
+    <p>This isn’t about being perfect. It’s about choosing the same person, again and again, even when everything feels calm.</p>
+    <p>And if you’re reading this, yeah, this is for you.</p>
+    
+    <img src="sticker-love.png" class="letter-sticker" alt="">
+  </div>
+  <div class="btn back" onclick="openPage('home')">BACK</div>
+</div>
+
+<!-- MUSIC -->
+<div class="page" id="music">
+  <div class="card">
+    <p>Playlist for you</p>
+    <audio id="player" controls></audio>
+    <div class="playlist">
+      <div onclick="playSong('lany-you.mp3')">Lany-YOU!.mp3</div>
+      <div onclick="playSong('lany-ilysb.mp3')">Lany-ILYSB</div>
+      <div onclick="playSong('lany-outofmyleague.mp3')">Lany-Out Of My League</div>
+      <div onclick="playSong('lauv-ilikemebetter.mp3')">Lauv-I Like Me Better</div>
+      <div onclick="playSong('taylorswift-lover.mp3')">Taylor Swift-Loverd</div>
+      <div onclick="playSong('danielcaesar-bestpart.mp3')">Daniel Caesar-Best Part</div>
+    </div>
+  </div>
+  <div class="btn back" onclick="openPage('home')">BACK</div>
+</div>
+
+<script>
+/* PIXEL LOVE */
+function createPixelLove() {
+  const pixel = document.createElement('div');
+  pixel.className = 'pixel-love';
+  pixel.style.left = Math.random()*window.innerWidth+'px';
+  pixel.style.animationDuration = (3+Math.random()*3)+'s';
+  document.getElementById('pixel-loves').appendChild(pixel);
+  setTimeout(()=>pixel.remove(), parseFloat(pixel.style.animationDuration)*1000);
+}
+setInterval(createPixelLove,500);
+
+/* MUSIC */
+function playSong(file){
+  const player=document.getElementById('player');
+  player.src=file; player.play();
+}
+
+/* NAVIGATION */
+function openPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* GALLERY -> DETAIL PHOTO */
+document.querySelectorAll('.gallery-grid img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    document.getElementById('detail-img').src=img.src;
+    document.getElementById('detail-text').textContent=img.alt;
+    openPage('photo-detail');
+  });
+});
+</script>
+</body>
+</html>
